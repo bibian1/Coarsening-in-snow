@@ -1,4 +1,4 @@
-# COV-1D
+# Coarsening in snow
 Simulation of coarsening of snow crystals in a snowpack based on finite kinetics based crystal growth.
 
 Two models can be run (see chapter 4 of the thesis):
