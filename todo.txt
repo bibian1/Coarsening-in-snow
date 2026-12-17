@@ -1,0 +1,16 @@
+* check which quantities are saved in each run. for instance, id like to save the local temperature gradients. do this first.
+
+* draw l_g, l_p from the distribution without averaging
+  - run it: done
+  - plot the difference between old and new curves
+  - curve_fit on new curves
+  - maybe visualise/quantify the size distributions somehow? eg. plot variance as a function of time
+
+* R_mf. Copy rail 1 -> rail 2?
+  - intuitively, rail 2 would be a shuffled version of rail 1? they are not supposed to be correlated, are they?
+  - plot variance in temperature gradient before and after the change (as a function of phi?)
+  - coarsening in model B, compare. i might have to re-run the old runs too. check files on old computer. 
+  - I should probably upload the data files on onedrive? if i have enough storage space
+
+* extract slopes for fig. 6.3.8
+
