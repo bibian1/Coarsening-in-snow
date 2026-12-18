@@ -14,3 +14,4 @@
 
 * extract slopes for fig. 6.3.8
 
+* some equation / notation in the mft is misleading... think about this
