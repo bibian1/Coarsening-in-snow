@@ -12,7 +12,7 @@ class SnowCell():
 		pore_size = .5, grain_size = .5, \
 		attach_coef = 1e-1, \
 		velocity = 0, growth_rate = 1e-10, \
-		survival_time = 1e10):
+		survival_time = 1e10, w=1, f = 0):
 
 		self.index = index
 		self.pore_size = pore_size
@@ -21,12 +21,16 @@ class SnowCell():
 		self.velocity = velocity
 		self.growth_rate = growth_rate
 		self.survival_time = survival_time
+		self.w = w
+		self.f = f
 
 	"update velocity due to change in poresize and attachment coef. due to annihilation of a neighboring grain."
 	def update_velocity( self, attach_coef_nb1, v_D_i ):
 
 		factor = ps.D_v/ps.v_kin*(self.attach_coef + float(attach_coef_nb1))/(self.attach_coef*float(attach_coef_nb1))/self.pore_size
 		self.velocity =v_D_i/(1+factor)
+		self.f = factor
+		self.w = v_D_i # to get the local temp gradient, just divide with v_D_prefactor
 
 	"Update growth rate, due to change in velocity of this cell, or the first neighbor"
 	def update_growth_rate(self, velocity_nb2):

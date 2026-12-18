@@ -7,6 +7,9 @@ import parameter_space as ps
 import pandas as pd
 import csv
 
+EVOLUTION_COLUMNS = ["time", "dt", "l_g", "l_g_std", "l_p", "l_p_std", "alpha", "alpha_std",
+	"v", "v_std", "u", "u_std", "w", "w_std", "f", "f_std"]
+
 class Chain():
 	def __init__(self, chain_length = 10 ):
 
@@ -156,32 +159,40 @@ class Chain():
 		l_p = [o.pore_size for o in self.snow_cells]
 		alpha = [o.attach_coef for o in self.snow_cells]
 		u = [o.growth_rate for o in self.snow_cells]
+		w_i = [o.w for o in self.snow_cells]
+		f_i = [o.f for o in self.snow_cells]
 
-		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity": v} )
+		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity": v, "diffusion_velocity": w_i, "kinetic_factor": f_i } )
 		df.to_csv(file_name, mode = 'a' )
 
 
 	def save_evolution_data(self, path_to_file ):
 
-
 		l_g_j = [o.grain_size for o in self.snow_cells]
 		l_p_j = [o.pore_size for o in self.snow_cells]
 		v_j = [o.velocity for o in self.snow_cells]
 		alpha_j = [o.attach_coef for o in self.snow_cells]
-
-		#time, dt, grain_size, sigma_gs, pore_size, sigma_ps, alpha_av, alpha_std, v, sigma_v
+		u_j = [o.growth_rate for o in self.snow_cells]
+		w_j = [o.w for o in self.snow_cells]
+		f_j = [o.f for o in self.snow_cells]
 
 		l_g = np.mean(l_g_j)
 		l_p = np.mean(l_p_j)
 		v = np.mean(v_j)
 		alpha = np.mean(alpha_j)
+		u = np.mean(np.abs(u_j))
+		w = np.mean(w_j)
+		f = np.mean(f_j)
 
 		l_g_std = np.std(l_g_j)
 		l_p_std = np.std(l_p_j)
 		v_std = np.std(v_j)
 		alpha_std = np.std(alpha_j)
+		u_std = np.std(u_j)
+		w_std = np.std(w_j)
+		f_std = np.std(f_j)
 
-		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std]
+		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std, u, u_std, w, w_std, f, f_std]
 
 		with open(path_to_file, "a") as file:
 			writer = csv.writer(file)

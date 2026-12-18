@@ -1,1 +1,2 @@
-sim 1-10: Model A, recreated from thesis.
+sim 0-10: Model A, recreated from thesis.
+sim 11-22: Model A, no averaging, only resampling
